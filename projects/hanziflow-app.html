@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>HanziFlow Learning App case study — Swan Htet Naing</title>
-  <meta name="description" content="Case study: HanziFlow, a Flutter app for HSK 1 Chinese with AI feedback on pronunciation and handwriting. KMUTT capstone, live and tested with beginners." />
+  <meta name="description" content="Case study: HanziFlow, a Flutter app for HSK 1 Chinese with AI feedback on pronunciation and handwriting. KMUTT capstone, tested with five beginners, with a demo video." />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="HanziFlow Learning App — capstone case study" />
   <meta property="og:description" content="A Flutter + FastAPI + Supabase app that gives HSK 1 learners honest AI feedback on pronunciation and handwriting." />
@@ -63,7 +63,7 @@
       <p class="tag">Mobile app · AI · Full stack</p>
       <h1>HanziFlow <span class="h3-sub cs-h1-sub">· Learning App</span></h1>
       <p class="cs-lead">A Flutter app that takes absolute beginners through HSK 1 Chinese, with honest AI feedback on pronunciation and handwriting, and AI-generated practice sentences that stay within what a beginner knows.</p>
-      <p class="cs-concept cs-concept--live"><span>Live beta</span>Capstone project, deployed and tested: all 114 planned test cases passed, and five beginners completed acceptance testing.</p>
+      <p class="cs-concept cs-concept--live"><span>Completed</span>Capstone project, Dec 2026. It was deployed on AWS for testing: all 114 planned test cases passed, and five beginners completed acceptance testing. The hosted version has since been taken offline.</p>
 
       <dl class="cs-facts">
         <div><dt>My role</dt><dd>Built the Flutter app; main contributor to the pronunciation model</dd></div>
@@ -72,13 +72,13 @@
         <div><dt>Stack</dt><dd>Flutter · FastAPI · Supabase · AWS EC2 · PyTorch · DeepSeek</dd></div>
       </dl>
       <div class="cs-actions">
-        <a class="btn btn--small" href="https://www.hanziflow.site" target="_blank" rel="noopener">Try the live app ↗</a>
+        <a class="btn btn--small" href="#demo">▶ Watch the 1:29 demo</a>
       </div>
-      <p class="private-note">Source code is private while the capstone is being assessed. A walkthrough is available on request.</p>
+      <p class="private-note">The hosted version is offline to save costs. The recorded demo is below; a code walkthrough is available on request.</p>
     </section>
 
     <!-- ───────── Promo video ───────── -->
-    <section class="container cs-demo">
+    <section class="container cs-demo" id="demo">
       <div class="demo-stage">
         <button class="demo-screen project__media--video" type="button" data-video="../assets/hanziflow-app-promo.mp4?v=1" data-captions="../assets/hanziflow-app-promo.en.vtt?v=1" data-caption="Narrated 1:29 promo of the HanziFlow app: learning path, pronunciation scoring, handwriting checks, context generation, quizzes and progress. The voice-over is AI-generated." data-preview-start="36" aria-label="Play the HanziFlow app promo video (1 minute 29 seconds, narrated)">
           <video src="../assets/hanziflow-app-promo.mp4?v=1" poster="../assets/hanziflow-app-promo-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
@@ -101,7 +101,7 @@
           <figure class="phone-fig"><button class="phone" type="button" data-image="../assets/hanziflow-app/phone-quiz.jpg" data-caption="Quiz center: a full HSK 1 mock exam plus listening and reading practice by part"><img src="../assets/hanziflow-app/phone-quiz.jpg" alt="Quiz center: a full HSK 1 mock exam plus listening and reading practice by part" loading="lazy" /></button><figcaption>Quizzes</figcaption></figure>
         </div>
         <p class="swipe-hint">Swipe to see all 7 screens →</p>
-        <p class="cs-note cs-phones__note">Screens from the live app on Android. Click any screen to enlarge.</p>
+        <p class="cs-note cs-phones__note">Screens from the deployed app on Android. Click any screen to enlarge.</p>
       </div>
     </section>
 
@@ -118,7 +118,7 @@
         </article>
         <article class="card">
           <p class="label">Result</p>
-          <p><span class="metric">114 of 114</span> planned test cases passed. Five beginners tested the live app: each user story was completed by at least 4 of 5, with a mean <span class="metric">SUS score of 77.5</span> out of 100.</p>
+          <p><span class="metric">114 of 114</span> planned test cases passed. Five beginners tested the deployed app: each user story was completed by at least 4 of 5, with a mean <span class="metric">SUS score of 77.5</span> out of 100.</p>
         </article>
       </div>
     </section>
@@ -192,7 +192,7 @@
       <div class="cs-prose">
         <p class="kicker">Architecture</p>
         <h2>A Flutter app, one API server, three AI services.</h2>
-        <p>The Flutter app talks to <strong>Supabase</strong> for sign-in, learner progress and audio files, and to a single <strong>FastAPI</strong> server on <strong>AWS EC2</strong> (behind Nginx) for anything that needs AI. All three AI services run in that one process.</p>
+        <p>The Flutter app talks to <strong>Supabase</strong> for sign-in, learner progress and audio files, and to a single <strong>FastAPI</strong> server, deployed on <strong>AWS EC2</strong> behind Nginx during the project, for anything that needs AI. All three AI services run in that one process.</p>
       </div>
       <div class="card cs-arch">
         <div class="pipeline" aria-label="Flutter app to FastAPI on AWS EC2 to three AI services, with Supabase for data">
@@ -229,7 +229,7 @@
         </div>
         <div class="cs-pair">
           <div class="phone-row phone-row--2">
-            <figure class="phone-fig"><span class="phone phone--clip"><video class="clip" src="../assets/hanziflow-app/clip-pron-nihao.mp4?v=1" poster="../assets/hanziflow-app/clip-pron-nihao.jpg?v=1" muted loop playsinline preload="none" aria-label="Screen recording: the learner taps the mic, says 你好, and gets 76 for 你, 85 for 好 and 81 out of 100 overall"></video></span><figcaption><span class="live-tag">● Live</span> Say 你好, get a score</figcaption></figure>
+            <figure class="phone-fig"><span class="phone phone--clip"><video class="clip" src="../assets/hanziflow-app/clip-pron-nihao.mp4?v=1" poster="../assets/hanziflow-app/clip-pron-nihao.jpg?v=1" muted loop playsinline preload="none" aria-label="Screen recording: the learner taps the mic, says 你好, and gets 76 for 你, 85 for 好 and 81 out of 100 overall"></video></span><figcaption><span class="live-tag">● Recording</span> Say 你好, get a score</figcaption></figure>
             <figure class="phone-fig"><button class="phone" type="button" data-image="../assets/hanziflow-app/still-pron-nihao.jpg?v=1" data-caption="Result: 你 76 and 好 85, overall 81 / 100, rated Good"><img src="../assets/hanziflow-app/still-pron-nihao.jpg?v=1" alt="Result: 你 76 and 好 85, overall 81 / 100, rated Good" loading="lazy" /></button><figcaption>Per-syllable score</figcaption></figure>
           </div>
         </div>
@@ -240,7 +240,7 @@
         <p>The drawing is cropped, centred and turned into a 40 × 40 greyscale image. A <strong>ResNet-style CNN</strong> converts it into a 512-dimension embedding, which is compared with templates for 256 HSK 1 characters using cosine similarity. Above <strong>90%</strong> similarity it's correct, below that it's incomplete, and if another character matches clearly better it's flagged as the wrong character. A <strong>stroke checker</strong> then looks at order and joins, so feedback is specific: "write #2 撇 before #3 横", with the rule behind it ("this 横 comes after the stroke it crosses, same in 女、子").</p>
       </div>
       <div class="phone-row phone-row--2 phone-row--spaced">
-          <figure class="phone-fig"><span class="phone phone--clip"><video class="clip" src="../assets/hanziflow-app/clip-write-nihao.mp4?v=1" poster="../assets/hanziflow-app/clip-write-nihao.jpg?v=1" muted loop playsinline preload="none" aria-label="Screen recording (1.5× speed): 你 is written correctly (91), 好 in the wrong order (88, with the rule explained), then the word result"></video></span><figcaption><span class="live-tag">● Live</span> Write 你好</figcaption></figure>
+          <figure class="phone-fig"><span class="phone phone--clip"><video class="clip" src="../assets/hanziflow-app/clip-write-nihao.mp4?v=1" poster="../assets/hanziflow-app/clip-write-nihao.jpg?v=1" muted loop playsinline preload="none" aria-label="Screen recording (1.5× speed): 你 is written correctly (91), 好 in the wrong order (88, with the rule explained), then the word result"></video></span><figcaption><span class="live-tag">● Recording</span> Write 你好</figcaption></figure>
           <figure class="phone-fig"><button class="phone" type="button" data-image="../assets/hanziflow-app/still-write-nihao.jpg?v=1" data-caption="Result: 你 91 and 好 88, overall 90 / 100, with a note that writing scores are still being calibrated"><img src="../assets/hanziflow-app/still-write-nihao.jpg?v=1" alt="Result: 你 91 and 好 88, overall 90 / 100, with a note that writing scores are still being calibrated" loading="lazy" /></button><figcaption>Word result</figcaption></figure>
         </div>
         <p class="cs-note cs-phones__note">Recording shown at 1.5× speed. The app itself notes that writing scores are still being calibrated.</p>
@@ -259,7 +259,7 @@
           </div>
         </div>
         <div class="phone-row phone-row--1">
-          <figure class="phone-fig"><span class="phone phone--clip phone--nobar"><video class="clip" src="../assets/hanziflow-app/clip-context.mp4?v=3" poster="../assets/hanziflow-app/clip-context.jpg?v=3" muted loop playsinline preload="none" aria-label="Screen recording: the learner picks 好, 很 and 老师, and the app generates 老师很好 with pinyin, translation and an HSK1 Verified badge"></video></span><figcaption><span class="live-tag">● Live</span> Pick words → verified story</figcaption></figure>
+          <figure class="phone-fig"><span class="phone phone--clip phone--nobar"><video class="clip" src="../assets/hanziflow-app/clip-context.mp4?v=3" poster="../assets/hanziflow-app/clip-context.jpg?v=3" muted loop playsinline preload="none" aria-label="Screen recording: the learner picks 好, 很 and 老师, and the app generates 老师很好 with pinyin, translation and an HSK1 Verified badge"></video></span><figcaption><span class="live-tag">● Recording</span> Pick words → verified story</figcaption></figure>
         </div>
       </div>
     </section>
@@ -286,7 +286,7 @@
           <p class="cs-note">Mean of 10 speaker-grouped splits, so no speaker is in both the fitting and the test data. The final-sound result is from an offline evaluation. Scores are shown as guidance, not as a percentage of correctness.</p>
         </div>
         <div class="card cs-metrics">
-          <p class="label">Handwriting · real writing on the live app (4 writers, 10 characters, 120 drawings)</p>
+          <p class="label">Handwriting · real writing on the deployed app (4 writers, 10 characters, 120 drawings)</p>
           <table>
             <thead><tr><th></th><th>Accepted</th><th>Rejected</th></tr></thead>
             <tbody>
@@ -359,7 +359,7 @@
         </article>
         <article class="card">
           <p class="label">A known limit</p>
-          <p>On the live server, a two-syllable word is scored in 4.2–4.6 s end to end. Scoring runs in one worker on two virtual CPUs: in a load test, five recordings at once took 6.6–6.7 s, but ten took 13.4 s, over the 10-second target.</p>
+          <p>On the deployed server, a two-syllable word was scored in 4.2–4.6 s end to end. Scoring runs in one worker on two virtual CPUs: in a load test, five recordings at once took 6.6–6.7 s, but ten took 13.4 s, over the 10-second target.</p>
         </article>
       </div>
     </section>
@@ -372,7 +372,7 @@
           <ul class="bullets">
             <li><strong>114 of 114</strong> planned test cases passed: feature, white-box, boundary-value, decision-table, live-system, security and acceptance cases.</li>
             <li><strong>233 backend and 211 Flutter</strong> automated tests passed.</li>
-            <li><strong>Five beginners</strong> worked through eight user stories on the live app. Each story was completed without help by at least 4 of the 5 (37 of 40 tasks).</li>
+            <li><strong>Five beginners</strong> worked through eight user stories on the deployed app. Each story was completed without help by at least 4 of the 5 (37 of 40 tasks).</li>
             <li>Mean <strong>System Usability Scale score of 77.5</strong> out of 100 (target 68). With five people, this finds usability problems; it doesn't prove the app works for all learners.</li>
             <li><strong>Next:</strong> compare the app's scores with a Chinese teacher's ratings.</li>
           </ul>
