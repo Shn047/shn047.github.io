@@ -277,6 +277,28 @@
           <p class="private-note">The hosted version is offline to save costs. Watch the 1:29 demo above; a code walkthrough is available on request.</p>
         </article>
 
+        <article class="card project project--wide reveal" id="payment-reconciliation">
+          <a class="project__media" href="projects/payment-reconciliation.html" tabindex="-1">
+            <img src="assets/payment-reconciliation/card.jpg" alt="Operator screen: transaction totals by status and currency, and settlement batches with one deposit 500.00 THB short" loading="lazy" />
+          </a>
+          <div class="project__top">
+            <span class="tag">Backend · Data engineering</span>
+            <span class="badge badge--progress">Personal project · Dec 2026</span>
+          </div>
+          <h3>Payment Reconciliation</h3>
+          <p class="project__lead">A service that compares expected payments with bank and provider data, explains every difference, and keeps an audit trail of each review decision. Synthetic data.</p>
+          <dl class="par">
+            <div><dt>Problem</dt><dd>Payment files arrive twice, disagree, or settle many payments in one deposit, and "resolved" often has no record of who decided or why.</dd></div>
+            <div><dt>Approach</dt><dd>Python and <strong>PostgreSQL</strong>: replay-safe imports through a staging table, matching rules with plain explanations, batch settlement that sums before joining, stored run snapshots, and a review workflow behind a <strong>FastAPI</strong> API and an operator screen.</dd></div>
+            <div><dt>Result</dt><dd><span class="metric">84 automated tests</span> on a real PostgreSQL, including two imports racing and a crash before commit. Finds a ฿500 settlement shortfall, then shows it balanced once the missing fee arrives.</dd></div>
+          </dl>
+          <ul class="chips chips--sm"><li>Python</li><li>PostgreSQL</li><li>SQL</li><li>FastAPI</li><li>psycopg 3</li><li>pytest</li><li>Docker</li><li>GitHub Actions</li></ul>
+          <div class="links">
+            <a href="projects/payment-reconciliation.html" class="cs-link">Read the case study →</a>
+            <a href="https://github.com/Shn047/payment-reconciliation" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </article>
+
         <article class="card project project--wide reveal">
           <a class="project__media" href="projects/house-price.html" tabindex="-1">
             <img src="assets/kaggle.jpg" alt="Exploratory charts of top feature relationships with sale price" loading="lazy" />
