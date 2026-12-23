@@ -987,7 +987,9 @@ a[href=""] { display: none !important; }
 .cs-metrics td { padding: 10px 0; border-bottom: 1px solid var(--border); }
 .cs-metrics td:first-child { color: var(--muted); }
 .cs-metrics tr:last-child td { border-bottom: 0; }
+.cs-metrics th:not(:last-child), .cs-metrics td:not(:last-child) { padding-right: 12px; }
 .cs-two--tight { margin-top: 16px; }
+.cs-two--gap { margin-top: 28px; }
 .cs-two--tight .bullets { gap: 12px; margin: 8px 0 0; }
 .cs-two--tight .bullets li { font-size: 15.5px; }
 #data .cs-split--data { align-items: stretch; }

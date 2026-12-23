@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>HanziFlow Learning App case study — Swan Htet Naing</title>
-  <meta name="description" content="Case study: HanziFlow, a Flutter app for HSK 1 Chinese with AI feedback on pronunciation and handwriting. Capstone project at KMUTT, live in beta." />
+  <meta name="description" content="Case study: HanziFlow, a Flutter app for HSK 1 Chinese with AI feedback on pronunciation and handwriting. KMUTT capstone, live and tested with beginners." />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="HanziFlow Learning App — capstone case study" />
   <meta property="og:description" content="A Flutter + FastAPI + Supabase app that gives HSK 1 learners honest AI feedback on pronunciation and handwriting." />
@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261111q" />
+  <link rel="stylesheet" href="../styles.css?v=20261219b" />
   <script>
     try { var t = localStorage.getItem('theme'); document.documentElement.dataset.theme = t || 'light'; } catch (e) { document.documentElement.dataset.theme = 'light'; }
   </script>
@@ -39,7 +39,7 @@
         <a href="#features">Features</a>
         <a href="#architecture">Architecture</a>
         <a href="#evaluation">Evaluation</a>
-        <a href="#next">Next</a>
+        <a href="#next">Testing</a>
       </nav>
       <div class="nav__actions">
         <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle dark mode">
@@ -63,12 +63,12 @@
       <p class="tag">Mobile app · AI · Full stack</p>
       <h1>HanziFlow <span class="h3-sub cs-h1-sub">· Learning App</span></h1>
       <p class="cs-lead">A Flutter app that takes absolute beginners through HSK 1 Chinese, with honest AI feedback on pronunciation and handwriting, and AI-generated practice sentences that stay within what a beginner knows.</p>
-      <p class="cs-concept cs-concept--live"><span>Live beta</span>Capstone project, deployed; user testing with beginners is next.</p>
+      <p class="cs-concept cs-concept--live"><span>Live beta</span>Capstone project, deployed and tested: all 114 planned test cases passed, and five beginners completed acceptance testing.</p>
 
       <dl class="cs-facts">
         <div><dt>My role</dt><dd>Built the Flutter app; main contributor to the pronunciation model</dd></div>
         <div><dt>Team</dt><dd>Team of 3 · Capstone project, KMUTT</dd></div>
-        <div><dt>Timeline</dt><dd>Jan – Nov 2026</dd></div>
+        <div><dt>Timeline</dt><dd>Jan – Dec 2026</dd></div>
         <div><dt>Stack</dt><dd>Flutter · FastAPI · Supabase · AWS EC2 · PyTorch · DeepSeek</dd></div>
       </dl>
       <div class="cs-actions">
@@ -118,7 +118,7 @@
         </article>
         <article class="card">
           <p class="label">Result</p>
-          <p><span class="metric">Live beta</span> at hanziflow.site. The AI checks are <span class="metric">strict by design</span>: they never accepted a wrong answer in our tests.</p>
+          <p><span class="metric">114 of 114</span> planned test cases passed. Five beginners tested the live app: each user story was completed by at least 4 of 5, with a mean <span class="metric">SUS score of 77.5</span> out of 100.</p>
         </article>
       </div>
     </section>
@@ -132,7 +132,7 @@
       <div class="cs-glance cs-glance--role">
         <article class="card">
           <p class="label">Flutter app</p>
-          <p>I built the app myself, for Android and web: the screens, app state, and the connection to Supabase (sign-in, database and storage) and to the AI services.</p>
+          <p>I developed the Flutter app for Android and web: the screens, app state, and the connection to Supabase (sign-in, database and storage) and to the AI services.</p>
         </article>
         <article class="card">
           <p class="label">Pronunciation model · main contributor</p>
@@ -268,10 +268,41 @@
     <section class="container cs-section" id="evaluation">
       <div class="cs-prose">
         <p class="kicker">Evaluation</p>
-        <h2>Strict on purpose: never accept a wrong answer.</h2>
-        <p>For beginners, praising a mistake is worse than asking for a retry, because it locks in a bad habit. Both models were tuned to be strict, and the tests show exactly that trade-off.</p>
+        <h2>Strict on purpose, and measured honestly.</h2>
+        <p>For beginners, praising a mistake is worse than asking for a retry, because it locks in a bad habit. Both checks were built to be strict. Each test below measures something different, so the numbers should not be compared or added together.</p>
       </div>
 
+      <div class="cs-eval">
+        <div class="card cs-metrics">
+          <p class="label">Pronunciation · learner speech (OMPAL: 19,472 syllables, 46 non-native speakers)</p>
+          <table>
+            <thead><tr><th></th><th>Errors caught</th><th>False warnings</th><th>ROC-AUC</th></tr></thead>
+            <tbody>
+              <tr><td>Initial</td><td>79.6%</td><td>4.5%</td><td>0.92</td></tr>
+              <tr><td>Final</td><td>66.9%</td><td>6.0%</td><td>0.90</td></tr>
+              <tr><td>Tone</td><td>63.9%</td><td>9.9%</td><td>0.88</td></tr>
+            </tbody>
+          </table>
+          <p class="cs-note">Mean of 10 speaker-grouped splits, so no speaker is in both the fitting and the test data. The final-sound result is from an offline evaluation. Scores are shown as guidance, not as a percentage of correctness.</p>
+        </div>
+        <div class="card cs-metrics">
+          <p class="label">Handwriting · real writing on the live app (4 writers, 10 characters, 120 drawings)</p>
+          <table>
+            <thead><tr><th></th><th>Accepted</th><th>Rejected</th></tr></thead>
+            <tbody>
+              <tr><td>Written correctly</td><td>40</td><td>0</td></tr>
+              <tr><td>Last stroke missing</td><td>0</td><td>40</td></tr>
+              <tr><td>A different character</td><td>5</td><td>35</td></tr>
+            </tbody>
+          </table>
+          <p class="cs-note">Every correct character was accepted and every incomplete one rejected, but <strong>5 of 40 wrong characters were accepted</strong>: look-alikes of characters the system has no template for. A small test; on 28,092 synthetic drawings, 3 of 7,701 wrong or incomplete drawings were accepted.</p>
+        </div>
+      </div>
+
+      <div class="cs-prose cs-prose--after">
+        <h3 class="cs-h3">Earlier tests, from the final design presentation</h3>
+        <p>These ran on different data with an earlier version of each model, so they are not comparable with the results above.</p>
+      </div>
       <div class="cs-eval">
         <div class="card cs-metrics">
           <p class="label">Pronunciation · 100 AISHELL clips (50 correct, 50 mismatched)</p>
@@ -298,16 +329,52 @@
       </div>
     </section>
 
-    <!-- ───────── Next ───────── -->
+    <!-- ───────── Engineering ───────── -->
+    <section class="container cs-section" id="engineering">
+      <div class="cs-prose">
+        <p class="kicker">Engineering · my part</p>
+        <h2>A scoring service you can test.</h2>
+        <p>I built the FastAPI pronunciation scoring service: the curated pronunciation target for every word, alignment and scoring, the tone calibrator, input checks and the offline evaluation.</p>
+      </div>
+      <div class="cs-two cs-two--gap">
+        <article class="card">
+          <p class="label">Tone calibrator</p>
+          <p>A gradient-boosted classifier combines alignment, substitution and pitch (F0) features to estimate whether a tone is wrong. It was fitted on 19,472 syllables from 46 non-native learners and evaluated with speaker-grouped splits.</p>
+        </article>
+        <article class="card">
+          <p class="label">Curated targets</p>
+          <p>A script generates every word's target from the seed data and applies tone changes explicitly. Some neutral-tone syllables also accept the full tone learners often say: for 名字, both the neutral tone and tone 4 are accepted. Words like 谢谢 and particles like 的 accept only the neutral tone.</p>
+        </article>
+        <article class="card">
+          <p class="label">Input checks</p>
+          <p>Audio is checked before scoring, and bad input gets an error a learner can act on, for example <span class="mono">Unsupported sample rate 7999 Hz (expected 8000–48000 Hz)</span>. Boundary-value tests cover 7,999, 8,000 and 48,001 Hz, and 9.99, 10.0 and 10.01 s of audio.</p>
+        </article>
+        <article class="card">
+          <p class="label">Regression tests</p>
+          <p>A regression test scores fixed recordings and checks the exact expected scores, so any change in the pipeline makes the test fail. The pronunciation work has 72 tests in six files, part of the 233-test backend suite.</p>
+        </article>
+        <article class="card">
+          <p class="label">Fixes from code audits</p>
+          <p>Structured audits covered the repository, security, production readiness, click paths, the live database and test execution, and every finding was re-checked against the code. Fixes included a 10-second audio limit, running model inference outside the event loop, resetting progress gates and badges on sign-out, and saving a checkpoint pass before the unlock is shown.</p>
+        </article>
+        <article class="card">
+          <p class="label">A known limit</p>
+          <p>On the live server, a two-syllable word is scored in 4.2–4.6 s end to end. Scoring runs in one worker on two virtual CPUs: in a load test, five recordings at once took 6.6–6.7 s, but ten took 13.4 s, over the 10-second target.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ───────── Testing & next ───────── -->
     <section class="container cs-section" id="next">
       <div class="cs-two">
         <article class="card">
-          <p class="kicker">Next: user testing</p>
+          <p class="kicker">Testing</p>
           <ul class="bullets">
-            <li><strong>5–10 absolute beginners</strong> use word cards, pronunciation, writing, context generation and quizzes.</li>
-            <li><strong>Pronunciation:</strong> compare app scores with a Chinese teacher's ratings (Pearson correlation).</li>
-            <li><strong>Writing:</strong> character accuracy against a teacher's judgement.</li>
-            <li><strong>Usability:</strong> SUS score and 1–5 satisfaction ratings.</li>
+            <li><strong>114 of 114</strong> planned test cases passed: feature, white-box, boundary-value, decision-table, live-system, security and acceptance cases.</li>
+            <li><strong>233 backend and 211 Flutter</strong> automated tests passed.</li>
+            <li><strong>Five beginners</strong> worked through eight user stories on the live app. Each story was completed without help by at least 4 of the 5 (37 of 40 tasks).</li>
+            <li>Mean <strong>System Usability Scale score of 77.5</strong> out of 100 (target 68). With five people, this finds usability problems; it doesn't prove the app works for all learners.</li>
+            <li><strong>Next:</strong> compare the app's scores with a Chinese teacher's ratings.</li>
           </ul>
         </article>
         <article class="card">
