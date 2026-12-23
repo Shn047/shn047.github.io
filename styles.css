@@ -1104,6 +1104,10 @@ a[href=""] { display: none !important; }
 @media (min-width: 720px) { .skill--wide { grid-column: 1 / -1; } }
 /* Capstone app card */
 .project__media--app { background: #fdf3e3; }
+/* Screenshot cards: fill the frame from the top instead of letterboxing */
+.project__media--shot img { object-position: top center; }
+.project--wide > .project__media.project__media--shot { height: auto; min-height: 0; align-self: start; }
+.project--wide > .project__media.project__media--shot img { height: auto; object-fit: initial; padding: 0; background: #fff; }
 .project--wide > .project__media--app img { object-fit: contain; background: #fdf3e3; padding: 8px; }
 .project__media--app img { width: 100%; height: 100%; object-fit: contain; }
 .badge--progress { color: #0a5bd3; background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
