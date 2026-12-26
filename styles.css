@@ -1037,7 +1037,7 @@ a[href=""] { display: none !important; }
 :root[data-theme="dark"] .badge--progress { color: #6cb6ff; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .badge--progress { color: #6cb6ff; } }
 @media (min-width: 860px) { .project--app { grid-column: 1 / -1; } }
-.project--app .project__media--app { aspect-ratio: auto; margin: -8px -8px 6px; }
+.project--app .project__media--app { aspect-ratio: auto; margin: 6px -8px 8px; }
 .project--app .project__media--app img { height: auto; padding: 0; }
 .project--app .par, .project--app .project__lead { max-width: 820px; }
 .private-note { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
