@@ -158,7 +158,7 @@
           <p class="cs-note">ContextMD raised 12 of 12 expected warnings with no false alarms. pypdf reads PDFs only. Text recovery was equal, and generated files are easier than real ones, so this is not a claim about real-world quality.</p>
         </div>
         <div class="card cs-metrics">
-          <p class="label">A failure the benchmark found in my own parser</p>
+          <p class="label">A failure the benchmark found in ContextMD itself</p>
           <table>
             <thead><tr><th></th><th>Before</th><th>After</th></tr></thead>
             <tbody>
@@ -167,7 +167,7 @@
               <tr><td>Word, tracked insertion</td><td>missing</td><td>kept, deletion absent</td></tr>
             </tbody>
           </table>
-          <p class="cs-note">My first two-column test file repeated the same text in both columns, so it could not catch wrong order. A test file with 24 distinct sentences did. The fix finds the empty strip between columns and reads left, then right. ContextMD is slower than pypdf because it reads the position and font of every character.</p>
+          <p class="cs-note">The first two-column test file repeated the same text in both columns, so it could not catch wrong order. A test file with 24 distinct sentences did. The fix finds the empty strip between columns and reads left, then right. ContextMD is slower than pypdf because it reads the position and font of every character.</p>
         </div>
       </div>
     </section>
@@ -189,7 +189,7 @@
         </article>
         <article class="card">
           <p class="label">Limits where the bytes arrive</p>
-          <p>The framework saves a whole upload to disk before the route runs, so my first size check came too late. A small layer in front of the app now checks the host name, the origin and the byte count before any parsing.</p>
+          <p>The framework saves a whole upload to disk before the route runs, so the first size check came too late. A small layer in front of the app now checks the host name, the origin and the byte count before any parsing.</p>
         </article>
         <article class="card">
           <p class="label">Offline, tested</p>
