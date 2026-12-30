@@ -79,6 +79,7 @@ a { color: inherit; text-decoration: none; }
 ul { margin: 0; padding: 0; list-style: none; }
 strong { font-weight: 600; }
 img { max-width: 100%; display: block; }
+:where(img) { height: auto; }   /* width/height attributes only reserve space */
 ::selection { background: var(--accent); color: #fff; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
 
@@ -1031,6 +1032,7 @@ a[href=""] { display: none !important; }
 .project__media--shot img { object-position: top center; }
 .project--wide > .project__media.project__media--shot { height: auto; min-height: 0; align-self: start; }
 .project--wide > .project__media.project__media--shot img { height: auto; object-fit: initial; padding: 0; background: #fff; }
+@media (max-width: 859px) { .project--wide > .project__media.project__media--shot { align-self: stretch; } }   /* full width before the picture loads, so the page doesn't jump */
 .project--wide > .project__media--app img { object-fit: contain; background: #fdf3e3; padding: 8px; }
 .project__media--app img { width: 100%; height: 100%; object-fit: contain; }
 .badge--progress { color: #0a5bd3; background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
@@ -1128,6 +1130,7 @@ a[href=""] { display: none !important; }
   .swipe-hint { display: block; }
 }
 .swipe-hint { display: none; text-align: center; font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+.project__media--app .swipe-hint { color: #63636a; }   /* this panel stays cream in dark mode */
 
 /* Phone frame scales with its size (no chunky bezels on small phones) */
 .phone, .phone-row .phone { padding: 2.6%; border-radius: 15% / 7%; }
