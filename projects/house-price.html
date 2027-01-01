@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>House Price Prediction case study — Swan Htet Naing</title>
   <meta name="description" content="Case study: a team model for Kaggle House Prices, stacking 7 Optuna-tuned regressors. Improved from rank #734 to #419 (top 8%), RMSE 0.12119." />
+  <meta name="theme-color" content="#f5f5f7" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="House Price Prediction — Kaggle case study" />
   <meta property="og:description" content="Top 8% on Kaggle House Prices with a scikit-learn pipeline, engineered features and a stacked ensemble of 7 tuned models." />
@@ -23,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261230a" />
+  <link rel="stylesheet" href="../styles.css?v=20270101d" />
   <script>
     try { var t = localStorage.getItem('theme'); document.documentElement.dataset.theme = t || 'light'; } catch (e) { document.documentElement.dataset.theme = 'light'; }
   </script>
@@ -180,13 +181,13 @@
 
       <div class="card cs-arch">
         <div class="pipeline" aria-label="Raw data to preprocessing to feature engineering to a stacked ensemble of tuned models">
-          <div class="node" tabindex="0"><span class="node__k">Input</span><span class="node__v">Raw data</span><span class="node__s">~80 features</span><span class="node__tip" role="tooltip">1,460 training homes, each described by 79 property, location and quality features.</span></div>
+          <button type="button" class="node"><span class="node__k">Input</span><span class="node__v">Raw data</span><span class="node__s">~80 features</span><span class="node__tip" role="tooltip">1,460 training homes, each described by 79 property, location and quality features.</span></button>
           <span class="arrow" aria-hidden="true"></span>
-          <div class="node" tabindex="0"><span class="node__k">Clean</span><span class="node__v">Preprocessing</span><span class="node__s">Impute · scale · encode</span><span class="node__tip" role="tooltip">Fills gaps (&quot;None&quot; for categories, the mean for numbers), scales numbers and one-hot encodes categories, all in one scikit-learn Pipeline.</span></div>
+          <button type="button" class="node"><span class="node__k">Clean</span><span class="node__v">Preprocessing</span><span class="node__s">Impute · scale · encode</span><span class="node__tip" role="tooltip">Fills gaps (&quot;None&quot; for categories, the mean for numbers), scales numbers and one-hot encodes categories, all in one scikit-learn Pipeline.</span></button>
           <span class="arrow" aria-hidden="true"></span>
-          <div class="node" tabindex="0"><span class="node__k">Engineer</span><span class="node__v">Features</span><span class="node__s">Size · age · quality</span><span class="node__tip" role="tooltip">Adds total floor area, total bathrooms, property age, yes/no amenity flags (pool, garage, fireplace…) and quality × area interactions.</span></div>
+          <button type="button" class="node"><span class="node__k">Engineer</span><span class="node__v">Features</span><span class="node__s">Size · age · quality</span><span class="node__tip" role="tooltip">Adds total floor area, total bathrooms, property age, yes/no amenity flags (pool, garage, fireplace…) and quality × area interactions.</span></button>
           <span class="arrow" aria-hidden="true"></span>
-          <div class="node node--accent" tabindex="0"><span class="node__k">Model</span><span class="node__v">Stacked ensemble</span><span class="node__s">7 tuned models → RidgeCV</span><span class="node__tip" role="tooltip">LightGBM, XGBoost, ElasticNet, Lasso, Ridge, KernelRidge and ExtraTrees, each tuned with Optuna (about 50 trials, 5-fold CV RMSE), combined by a RidgeCV meta-model.</span></div>
+          <button type="button" class="node node--accent"><span class="node__k">Model</span><span class="node__v">Stacked ensemble</span><span class="node__s">7 tuned models → RidgeCV</span><span class="node__tip" role="tooltip">LightGBM, XGBoost, ElasticNet, Lasso, Ridge, KernelRidge and ExtraTrees, each tuned with Optuna (about 50 trials, 5-fold CV RMSE), combined by a RidgeCV meta-model.</span></button>
         </div>
         <p class="pipeline__hint mono muted">↳ Hover or tap a step for details</p>
       </div>
@@ -264,6 +265,6 @@
     </div>
   </dialog>
 
-  <script src="../script.js?v=20261226a"></script>
+  <script src="../script.js?v=20270101d"></script>
 </body>
 </html>

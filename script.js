@@ -4,7 +4,21 @@ const root = document.documentElement;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-// ───────── Theme toggle (remembers your choice) ─────────
+// ───────── Theme toggle (remembers your choice & syncs theme-color) ─────────
+function syncThemeColor() {
+  const isDark = root.dataset.theme
+    ? root.dataset.theme === 'dark'
+    : matchMedia('(prefers-color-scheme: dark)').matches;
+  let meta = document.querySelector('meta[name="theme-color"]');
+  if (!meta) {
+    meta = document.createElement('meta');
+    meta.name = 'theme-color';
+    document.head.appendChild(meta);
+  }
+  meta.content = isDark ? '#000000' : '#f5f5f7';
+}
+syncThemeColor();
+
 document.getElementById('themeToggle')?.addEventListener('click', () => {
   const isDark = root.dataset.theme
     ? root.dataset.theme === 'dark'
@@ -12,6 +26,7 @@ document.getElementById('themeToggle')?.addEventListener('click', () => {
   const next = isDark ? 'light' : 'dark';
   root.dataset.theme = next;
   try { localStorage.setItem('theme', next); } catch (e) {}
+  syncThemeColor();
   window.dispatchEvent(new Event('themechange'));
 });
 
@@ -186,15 +201,38 @@ const yearEl = document.getElementById('year'); if (yearEl) yearEl.textContent =
   modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); });
 })();
 
-// ───────── Certification filter ─────────
-(function certFilter() {
-  const chips = document.querySelectorAll('.cert-chip');
-  const cards = document.querySelectorAll('.cert-card');
-  chips.forEach((chip) => chip.addEventListener('click', () => {
-    const f = chip.dataset.filter;
-    chips.forEach((c) => { const on = c === chip; c.classList.toggle('is-active', on); c.setAttribute('aria-pressed', on); });
-    cards.forEach((card) => { card.hidden = f !== 'all' && card.dataset.issuer !== f; });
-  }));
+// ───────── Pipeline nodes: tap/click toggle (works on iOS Safari) ─────────
+(function pipelineTips() {
+  const nodes = [...document.querySelectorAll('.pipeline .node')];
+  if (!nodes.length) return;
+  const closeAll = (except) => {
+    nodes.forEach((n) => {
+      const open = n === except && !n.classList.contains('is-open');
+      n.classList.toggle('is-open', open);
+      n.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  };
+  nodes.forEach((n) => {
+    n.setAttribute('aria-expanded', 'false');
+    n.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeAll(n);
+    });
+  });
+  document.addEventListener('click', () => {
+    nodes.forEach((n) => {
+      n.classList.remove('is-open');
+      n.setAttribute('aria-expanded', 'false');
+    });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      nodes.forEach((n) => {
+        n.classList.remove('is-open');
+        n.setAttribute('aria-expanded', 'false');
+      });
+    }
+  });
 })();
 
 // ───────── Live clips: play only while on screen (static poster if reduced motion) ─────────

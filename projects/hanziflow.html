@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>HanziFlow case study — Swan Htet Naing</title>
   <meta name="description" content="Case study: HanziFlow, a browser extension that segments Chinese text with a QLoRA fine-tuned Qwen3-8B model, served with FastAPI and Haystack RAG." />
+  <meta name="theme-color" content="#f5f5f7" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="HanziFlow · Browser Extension — case study" />
   <meta property="og:description" content="A fine-tuned small language model that segments Chinese text inside the browser, replacing paid NLP APIs." />
@@ -23,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261230a" />
+  <link rel="stylesheet" href="../styles.css?v=20270101d" />
   <script>
     try { var t = localStorage.getItem('theme'); document.documentElement.dataset.theme = t || 'light'; } catch (e) { document.documentElement.dataset.theme = 'light'; }
   </script>
@@ -98,7 +99,7 @@
         </article>
         <article class="card">
           <p class="label">Result</p>
-          <p><span class="metric">Comparable to Jieba</span> in a side-by-side review, with <span class="metric">no paid API</span>, running in a working extension.</p>
+          <p><span class="metric">Comparable to Jieba</span> in a side-by-side review, <span class="metric">self-hosted on a VM</span> with no paid NLP API fees, running in a working extension.</p>
         </article>
       </div>
     </section>
@@ -167,13 +168,13 @@
 
       <div class="card cs-arch">
         <div class="pipeline" aria-label="Firefox extension to FastAPI on a remote VM to the inference system, which returns segmentation and usage patterns">
-          <div class="node" tabindex="0"><span class="node__k">Client</span><span class="node__v">Firefox extension</span><span class="node__s">User selects text</span><span class="node__tip" role="tooltip">Sends the highlighted sentence as a request and renders the response as an overlay on the page.</span></div>
+          <button type="button" class="node"><span class="node__k">Client</span><span class="node__v">Firefox extension</span><span class="node__s">User selects text</span><span class="node__tip" role="tooltip">Sends the highlighted sentence as a request and renders the response as an overlay on the page.</span></button>
           <span class="arrow" aria-hidden="true"></span>
-          <div class="node" tabindex="0"><span class="node__k">API · remote VM</span><span class="node__v">FastAPI</span><span class="node__s">Request / response</span><span class="node__tip" role="tooltip">The API layer on a remote VM that routes requests to the inference system.</span></div>
+          <button type="button" class="node"><span class="node__k">API · remote VM</span><span class="node__v">FastAPI</span><span class="node__s">Request / response</span><span class="node__tip" role="tooltip">The API layer on a remote VM that routes requests to the inference system.</span></button>
           <span class="arrow" aria-hidden="true"></span>
-          <div class="node" tabindex="0"><span class="node__k">Inference</span><span class="node__v">Unsloth SLM</span><span class="node__s">Word segmentation</span><span class="node__tip" role="tooltip">The QLoRA fine-tuned Qwen3-8B model that splits the sentence into words.</span></div>
+          <button type="button" class="node"><span class="node__k">Inference</span><span class="node__v">Unsloth SLM</span><span class="node__s">Word segmentation</span><span class="node__tip" role="tooltip">The QLoRA fine-tuned Qwen3-8B model that splits the sentence into words.</span></button>
           <span class="arrow" aria-hidden="true"></span>
-          <div class="node node--accent" tabindex="0"><span class="node__k">Inference</span><span class="node__v">Haystack RAG</span><span class="node__s">Grammar structure</span><span class="node__tip" role="tooltip">Retrieves usage patterns and sentence structures that match the input.</span></div>
+          <button type="button" class="node node--accent"><span class="node__k">Inference</span><span class="node__v">Haystack RAG</span><span class="node__s">Grammar structure</span><span class="node__tip" role="tooltip">Retrieves usage patterns and sentence structures that match the input.</span></button>
         </div>
         <p class="pipeline__hint mono muted">↳ Hover or tap a step for details</p>
         <figure class="cs-figure">
@@ -286,6 +287,6 @@
     </div>
   </dialog>
 
-  <script src="../script.js?v=20261226a"></script>
+  <script src="../script.js?v=20270101d"></script>
 </body>
 </html>

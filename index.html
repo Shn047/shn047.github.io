@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261230a" />
+  <link rel="stylesheet" href="styles.css?v=20270101d" />
 
   <!-- Apply saved theme before paint to avoid a flash -->
   <script>
@@ -100,10 +100,10 @@
           </div>
         </div>
 
-        <a class="tile tile--stat tile--link reveal" href="#hanziflow-app">
+        <a class="tile tile--stat tile--link reveal" href="#payment-reconciliation">
           <p class="label">Featured project</p>
-          <p class="big big--sm">HanziFlow App</p>
-          <p class="muted">Flutter + FastAPI app, tested with 5 beginners<br />▶ 1:29 narrated demo</p>
+          <p class="big big--sm">Payment Reconciliation</p>
+          <p class="muted">Python · PostgreSQL · FastAPI<br />84 automated tests · synthetic data</p>
           <span class="tile__arrow" aria-hidden="true">↗</span>
         </a>
 
@@ -133,10 +133,10 @@
 
       <!-- Stats strip -->
       <ul class="stats reveal">
-        <li><strong data-count="1">1</strong><span>Data engineering internship</span></li>
-        <li><strong data-count="5">5</strong><span>Built software &amp; AI projects</span></li>
+        <li><strong>3.63</strong><span>KMUTT CS GPA (out of 4.00)</span></li>
+        <li><strong data-count="6">6</strong><span>Built software &amp; AI projects</span></li>
         <li><a class="stats__link" href="#awards"><strong data-count="3">3</strong><span>Awards &amp; rankings →</span></a></li>
-        <li><strong data-count="9">9</strong><span>Certifications (NVIDIA, IBM, Kaggle)</span></li>
+        <li><a class="stats__link" href="#education"><strong data-count="2">2</strong><span>Core certifications (NVIDIA, IBM)</span></a></li>
       </ul>
     </section>
 
@@ -175,21 +175,21 @@
 
         <!-- Pipeline diagram -->
         <div class="pipeline" aria-label="Data pipeline: Supabase to BigQuery staging to star-schema marts to Looker Studio">
-          <div class="node" tabindex="0"><span class="node__k">Source</span><span class="node__v">Supabase</span><span class="node__s">Production DB</span><span class="node__tip" role="tooltip">The live app database. Moving analytics off it keeps production fast and safe.</span></div>
+          <button type="button" class="node"><span class="node__k">Source</span><span class="node__v">Supabase</span><span class="node__s">Production DB</span><span class="node__tip" role="tooltip">The live app database. Moving analytics off it keeps production fast and safe.</span></button>
           <span class="arrow" aria-hidden="true"></span>
-          <div class="node" tabindex="0"><span class="node__k">Staging</span><span class="node__v">BigQuery</span><span class="node__s">Cleaned tables</span><span class="node__tip" role="tooltip">Staging tables that clean and standardise raw production data before modelling.</span></div>
+          <button type="button" class="node"><span class="node__k">Staging</span><span class="node__v">BigQuery</span><span class="node__s">Cleaned tables</span><span class="node__tip" role="tooltip">Staging tables that clean and standardise raw production data before modelling.</span></button>
           <span class="arrow" aria-hidden="true"></span>
-          <div class="node" tabindex="0"><span class="node__k">Marts</span><span class="node__v">Star Schema</span><span class="node__s">Fact &amp; dimension</span><span class="node__tip" role="tooltip">Fact and dimension tables for user behaviour, reward programs and challenge engagement.</span></div>
+          <button type="button" class="node"><span class="node__k">Marts</span><span class="node__v">Star Schema</span><span class="node__s">Fact &amp; dimension</span><span class="node__tip" role="tooltip">Fact and dimension tables for user behaviour, reward programs and challenge engagement.</span></button>
           <span class="arrow" aria-hidden="true"></span>
-          <div class="node node--accent" tabindex="0"><span class="node__k">Serve</span><span class="node__v">Looker Studio</span><span class="node__s">Scheduled KPI dashboard</span><span class="node__tip" role="tooltip">A production dashboard, refreshed on a schedule, that stakeholders use to track key KPIs.</span></div>
+          <button type="button" class="node node--accent"><span class="node__k">Serve</span><span class="node__v">Looker Studio</span><span class="node__s">Scheduled KPI dashboard</span><span class="node__tip" role="tooltip">A production dashboard, refreshed on a schedule, that stakeholders use to track key KPIs.</span></button>
         </div>
         <p class="pipeline__hint mono muted">↳ Hover or tap a step for details</p>
 
         <ul class="bullets">
-          <li>Built an <strong>end-to-end data warehouse pipeline in BigQuery</strong> on my own, with guidance from a senior engineer: staging and analytics mart layers on a star schema, separating analytics from the production Supabase database.</li>
+          <li>Built an <strong>end-to-end data warehouse pipeline in BigQuery</strong> independently with senior engineer guidance: staging and analytics mart layers on a star schema, separating analytics from the production Supabase database.</li>
           <li>Designed <strong>fact and dimension tables</strong> for reporting on user behaviour, reward programs and challenge engagement.</li>
           <li>Built and maintained a <strong>production Looker Studio dashboard</strong>, refreshed on a schedule, that stakeholders use to track key business KPIs.</li>
-          <li>Debugged <strong>production data issues</strong>: traced a dashboard that stopped updating to a failing BigQuery scheduled query, and data that stopped syncing to an Airbyte problem. After each fix, the business team confirmed the corrected data in Looker Studio. Also adapted the workflow to a network-restricted environment.</li>
+          <li>Debugged <strong>production data issues</strong>: traced a dashboard that stopped updating to a failing BigQuery scheduled query, and data that stopped syncing to an Airbyte problem. After each fix, the business team confirmed the corrected data in Looker Studio.</li>
           <li>Studied the app's production codebase and learned its backend stack by building a <strong>NestJS + TypeScript REST API</strong> with Prisma, PostgreSQL, validation, Swagger docs and a simple web frontend, revised after supervisor code review.</li>
           <li>Worked in agile sprints and presented weekly pipeline progress to cross-functional teammates.</li>
         </ul>
@@ -213,74 +213,13 @@
       -->
       <div class="projects">
 
-        <!-- Featured -->
-        <article class="card project project--featured reveal" id="hanziflow">
-          <header class="featured__head">
-            <div class="project__top">
-              <span class="tag">LLM · NLP · Deployment</span>
-              <span class="badge">Featured</span>
-            </div>
-            <h3>HanziFlow <span class="h3-sub">· Browser Extension</span></h3>
-            <p class="project__lead">A fine-tuned small language model that segments Chinese text in real time inside the browser, replacing paid NLP APIs.</p>
-          </header>
-
-          <div class="demo-stage">
-            <button class="demo-screen project__media--video" type="button" data-video="assets/hanziflow-demo-voice.mp4?v=20261111" data-captions="assets/hanziflow-demo.en.vtt?v=20261111" data-caption="Narrated walkthrough of the HanziFlow browser extension, shown at real speed. Idle moments are cut; the voice-over is AI-generated." aria-label="Play the HanziFlow demo video (39 seconds, narrated)">
-              <video src="assets/hanziflow-demo-voice.mp4?v=20261111" poster="assets/hanziflow-demo-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
-              <span class="play-big" aria-hidden="true"><span class="play-big__icon">▶</span></span>
-              <span class="demo-screen__meta" aria-hidden="true"><span class="long">▶ Watch demo · </span>39s<span class="long"> · narrated</span> · CC</span>
-            </button>
-          </div>
-
-          <div class="featured__grid">
-            <div class="featured__intro">
-              <p class="role-note"><span class="label">Team of 5 · my role</span>Fine-tuned and evaluated the model, and co-designed the architecture that serves it to the browser extension.</p>
-              <p class="flow mono" aria-label="Architecture">Firefox extension <span>→</span> FastAPI <span>→</span> Haystack RAG <span>+</span> Unsloth SLM</p>
-              <ul class="chips chips--sm"><li>Qwen3-8B</li><li>QLoRA</li><li>Unsloth</li><li>FastAPI</li><li>Haystack</li></ul>
-            </div>
-            <div class="featured__details">
-              <dl class="par">
-                <div><dt>Problem</dt><dd>Third-party NLP APIs are costly, slow and hard to customise for high-volume text segmentation. Tools like Jieba mis-segment domain-specific text.</dd></div>
-                <div><dt>Approach</dt><dd>Compared 4 open models, then fine-tuned Qwen3-8B with QLoRA (Unsloth) on 17.6k Chinese Treebank sentences, checked it against Jieba and ChatGPT, and served it through FastAPI with a Haystack RAG layer to a Firefox extension.</dd></div>
-                <div><dt>Result</dt><dd><span class="metric">Comparable to Jieba</span> in a human-reviewed comparison, with <span class="metric">no paid API</span> needed, deployed as a working browser extension.</dd></div>
-              </dl>
-              <div class="links">
-                <a href="projects/hanziflow.html" class="cs-link">Read the case study →</a>
-                <a href="" target="_blank" rel="noopener">Live demo ↗</a>
-                <a href="https://github.com/Shn047/hanziflow" target="_blank" rel="noopener">GitHub ↗</a>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="card project project--app reveal" id="hanziflow-app">
-          <div class="project__top">
-            <span class="tag">Mobile app · AI · Full stack</span>
-            <span class="badge badge--progress">Capstone · Completed Nov 2026</span>
-          </div>
-          <h3>HanziFlow <span class="h3-sub">· Learning App</span></h3>
-          <p class="project__lead">A Flutter app that takes absolute beginners through HSK 1 Chinese, with AI feedback on pronunciation and handwriting, and AI-generated practice sentences.</p>
-          <a class="project__media project__media--app" href="projects/hanziflow-app.html" tabindex="-1"><span class="phone-row phone-row--card phone-row--card7"><span class="phone-wrap"><span class="phone"><img src="assets/hanziflow-app/phone-home.jpg?v=2" width="640" height="1390" alt="HanziFlow app: home screen" loading="lazy" /></span></span><span class="phone-wrap"><span class="phone"><img src="assets/hanziflow-app/phone-journey.jpg" width="640" height="1390" alt="HanziFlow app: journey screen" loading="lazy" /></span></span><span class="phone-wrap"><span class="phone"><img src="assets/hanziflow-app/phone-word-card.jpg?v=2" width="640" height="1390" alt="HanziFlow app: word card screen" loading="lazy" /></span></span><span class="phone-wrap"><span class="phone"><img src="assets/hanziflow-app/phone-pron-record.jpg" width="640" height="1390" alt="HanziFlow app: speaking screen" loading="lazy" /></span></span><span class="phone-wrap"><span class="phone"><img src="assets/hanziflow-app/phone-write-trace.jpg" width="640" height="1390" alt="HanziFlow app: writing screen" loading="lazy" /></span></span><span class="phone-wrap"><span class="phone"><img src="assets/hanziflow-app/phone-context-pick.jpg" width="640" height="1390" alt="HanziFlow app: context generation word picker" loading="lazy" /></span></span><span class="phone-wrap"><span class="phone"><img src="assets/hanziflow-app/phone-quiz.jpg" width="640" height="1390" alt="HanziFlow app: quizzes screen" loading="lazy" /></span></span><span class="phone-wrap"><span class="phone"><img src="assets/hanziflow-app/phone-profile.jpg" width="640" height="1390" alt="HanziFlow app: profile screen with XP, streak and badges" loading="lazy" /></span></span></span><span class="swipe-hint">Swipe to see all 8 screens →</span></a>
-          <p class="role-note"><span class="label">Team of 3 · my role</span>Built the Flutter app (Android and web), and was the main contributor to the pronunciation model: data preparation, base-model training, scoring logic, calibration and integration into the app.</p>
-          <dl class="par">
-            <div><dt>Problem</dt><dd>Beginner apps rarely give honest feedback: speech recognition auto-corrects wrong tones, writing isn't checked, and vocabulary is memorised without context.</dd></div>
-            <div><dt>Approach</dt><dd>A Flutter app (Android and web) backed by Supabase, calling a FastAPI server on <strong>AWS EC2</strong> with three AI services: <strong>Wav2Vec2 (XLSR-53)</strong> with separate initial, final and tone CTC heads, calibrated on non-native learner speech, for pronunciation scoring; a <strong>ResNet CNN</strong> plus a stroke checker that names missing, joined or misplaced strokes; and <strong>DeepSeek</strong> sentence generation, shown only after an HSK 1 validator and a naturalness judge accept it, with a template fallback.</dd></div>
-            <div><dt>Result</dt><dd>Five beginners tested the deployed app: each of the eight user stories was completed by at least 4 of 5, with a mean <span class="metric">SUS score of 77.5</span> out of 100. All <span class="metric">114 planned test cases</span> passed.</dd></div>
-          </dl>
-          <ul class="chips chips--sm"><li>Flutter</li><li>Dart</li><li>FastAPI</li><li>Supabase (PostgreSQL)</li><li>AWS EC2</li><li>Nginx</li><li>PyTorch</li><li>Wav2Vec2</li><li>ResNet CNN</li><li>DeepSeek</li></ul>
-          <div class="links">
-            <a href="projects/hanziflow-app.html" class="cs-link">Read the case study →</a>
-            <button class="link-btn" type="button" data-video="assets/hanziflow-app-promo.mp4?v=1" data-captions="assets/hanziflow-app-promo.en.vtt?v=1" data-caption="Narrated 1:29 promo of the HanziFlow app: learning path, pronunciation scoring, handwriting checks, context generation, quizzes and progress. The voice-over is AI-generated.">▶ Watch the 1:29 demo</button>
-          </div>
-          <p class="private-note">The hosted version is offline to save costs. Watch the 1:29 demo above; a code walkthrough is available on request.</p>
-        </article>
-
         <article class="card project project--wide reveal" id="payment-reconciliation">
           <a class="project__media project__media--shot" href="projects/payment-reconciliation.html" tabindex="-1">
             <img src="assets/payment-reconciliation/card.jpg?v=2" width="1400" height="1619" alt="Operator screen: transaction totals by status and currency, and settlement batches with one deposit 500.00 THB short" loading="lazy" />
           </a>
           <div class="project__top">
             <span class="tag">Backend · Data engineering</span>
+            <span class="badge">Featured</span>
           </div>
           <h3>Payment Reconciliation</h3>
           <p class="project__lead">A service that compares expected payments with bank and provider data, explains every difference, and keeps an audit trail of each review decision. Synthetic data.</p>
@@ -317,6 +256,53 @@
           </div>
         </article>
 
+        <article class="card project project--app reveal" id="hanziflow-app">
+          <div class="project__top">
+            <span class="tag">Mobile app · AI · Full stack</span>
+            <span class="badge badge--progress">Capstone · Completed Nov 2026</span>
+          </div>
+          <h3>HanziFlow <span class="h3-sub">· Learning App</span></h3>
+          <p class="project__lead">A Flutter app that takes absolute beginners through HSK 1 Chinese, with AI feedback on pronunciation and handwriting, and AI-generated practice sentences.</p>
+          <a class="project__media project__media--app" href="projects/hanziflow-app.html" tabindex="-1"><span class="phone-row phone-row--card phone-row--card7"><span class="phone-wrap"><span class="phone"><img src="assets/hanziflow-app/phone-home.jpg?v=2" width="640" height="1390" alt="HanziFlow app: home screen" loading="lazy" /></span></span><span class="phone-wrap"><span class="phone"><img src="assets/hanziflow-app/phone-journey.jpg" width="640" height="1390" alt="HanziFlow app: journey screen" loading="lazy" /></span></span><span class="phone-wrap"><span class="phone"><img src="assets/hanziflow-app/phone-word-card.jpg?v=2" width="640" height="1390" alt="HanziFlow app: word card screen" loading="lazy" /></span></span><span class="phone-wrap"><span class="phone"><img src="assets/hanziflow-app/phone-pron-record.jpg" width="640" height="1390" alt="HanziFlow app: speaking screen" loading="lazy" /></span></span><span class="phone-wrap"><span class="phone"><img src="assets/hanziflow-app/phone-write-trace.jpg" width="640" height="1390" alt="HanziFlow app: writing screen" loading="lazy" /></span></span><span class="phone-wrap"><span class="phone"><img src="assets/hanziflow-app/phone-context-pick.jpg" width="640" height="1390" alt="HanziFlow app: context generation word picker" loading="lazy" /></span></span><span class="phone-wrap"><span class="phone"><img src="assets/hanziflow-app/phone-quiz.jpg" width="640" height="1390" alt="HanziFlow app: quizzes screen" loading="lazy" /></span></span><span class="phone-wrap"><span class="phone"><img src="assets/hanziflow-app/phone-profile.jpg" width="640" height="1390" alt="HanziFlow app: profile screen with XP, streak and badges" loading="lazy" /></span></span></span><span class="swipe-hint">Swipe to see all 8 screens →</span></a>
+          <p class="role-note"><span class="label">Team of 3 · my role</span>Built the Flutter app (Android and web), and was the main contributor to the pronunciation model: data preparation, base-model training, scoring logic, calibration and integration into the app.</p>
+          <dl class="par">
+            <div><dt>Problem</dt><dd>Beginner apps rarely give honest feedback: speech recognition auto-corrects wrong tones, writing isn't checked, and vocabulary is memorised without context.</dd></div>
+            <div><dt>Approach</dt><dd>A Flutter app (Android and web) backed by Supabase, calling a FastAPI server on <strong>AWS EC2</strong> with three AI services: <strong>Wav2Vec2 (XLSR-53)</strong> with separate initial, final and tone CTC heads, calibrated on non-native learner speech, for pronunciation scoring; a <strong>ResNet CNN</strong> plus a stroke checker that names missing, joined or misplaced strokes; and <strong>DeepSeek</strong> sentence generation, shown only after an HSK 1 validator and a naturalness judge accept it, with a template fallback.</dd></div>
+            <div><dt>Result</dt><dd><span class="metric">233 backend</span> and <span class="metric">211 Flutter</span> automated tests and all <span class="metric">114 planned test cases</span> passed. Five beginners tested the deployed app: each of the eight user stories was completed by at least 4 of 5, with a mean <span class="metric">SUS score of 77.5</span> out of 100.</dd></div>
+          </dl>
+          <ul class="chips chips--sm"><li>Flutter</li><li>Dart</li><li>FastAPI</li><li>Supabase (PostgreSQL)</li><li>AWS EC2</li><li>Nginx</li><li>PyTorch</li><li>Wav2Vec2</li><li>ResNet CNN</li><li>DeepSeek</li></ul>
+          <div class="links">
+            <a href="projects/hanziflow-app.html" class="cs-link">Read the case study →</a>
+            <button class="link-btn" type="button" data-video="assets/hanziflow-app-promo.mp4?v=1" data-captions="assets/hanziflow-app-promo.en.vtt?v=1" data-caption="Narrated 1:29 promo of the HanziFlow app: learning path, pronunciation scoring, handwriting checks, context generation, quizzes and progress. The voice-over is AI-generated.">▶ Watch the 1:29 demo</button>
+          </div>
+          <p class="private-note">The repository is private and the hosted version is offline to save costs. Watch the 1:29 demo above; a code walkthrough is available on request.</p>
+        </article>
+
+        <article class="card project project--wide reveal" id="hanziflow">
+          <button class="demo-screen project__media--video" type="button" data-video="assets/hanziflow-demo-voice.mp4?v=20261111" data-captions="assets/hanziflow-demo.en.vtt?v=20261111" data-caption="Narrated walkthrough of the HanziFlow browser extension, shown at real speed. Idle moments are cut; the voice-over is AI-generated." aria-label="Play the HanziFlow demo video (39 seconds, narrated)">
+            <video src="assets/hanziflow-demo-voice.mp4?v=20261111" poster="assets/hanziflow/overlay-1.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+            <span class="play-big" aria-hidden="true"><span class="play-big__icon">▶</span></span>
+            <span class="demo-screen__meta" aria-hidden="true"><span class="long">▶ Watch demo · </span>39s<span class="long"> · narrated</span> · CC</span>
+          </button>
+          <div class="project__top">
+            <span class="tag">LLM · NLP · Deployment</span>
+            <span class="badge">2025 · Course project</span>
+          </div>
+          <h3>HanziFlow <span class="h3-sub">· Browser Extension</span></h3>
+          <p class="project__lead">A fine-tuned small language model that segments Chinese text in real time inside the browser, replacing paid NLP APIs.</p>
+          <p class="role-note"><span class="label">Team of 5 · my role</span>Fine-tuned and evaluated the model, and co-designed the architecture that serves it to the browser extension.</p>
+          <dl class="par">
+            <div><dt>Problem</dt><dd>Third-party NLP APIs are costly, slow and hard to customise for high-volume text segmentation. Tools like Jieba mis-segment domain-specific text.</dd></div>
+            <div><dt>Approach</dt><dd>Compared 4 open models, then fine-tuned Qwen3-8B with QLoRA (Unsloth) on 17.6k Chinese Treebank sentences, checked it against Jieba and ChatGPT, and served it through FastAPI with a Haystack RAG layer to a Firefox extension.</dd></div>
+            <div><dt>Result</dt><dd><span class="metric">Comparable to Jieba</span> in a human-reviewed comparison, <span class="metric">self-hosted on a VM</span> with no paid NLP API fees, deployed as a working browser extension.</dd></div>
+          </dl>
+          <ul class="chips chips--sm"><li>Qwen3-8B</li><li>QLoRA</li><li>Unsloth</li><li>FastAPI</li><li>Haystack</li></ul>
+          <div class="links">
+            <a href="projects/hanziflow.html" class="cs-link">Read the case study →</a>
+            <a href="https://github.com/Shn047/hanziflow" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </article>
+
         <article class="card project project--wide reveal">
           <a class="project__media" href="projects/house-price.html" tabindex="-1">
             <img src="assets/kaggle.jpg" width="1200" height="656" alt="Exploratory charts of top feature relationships with sale price" loading="lazy" />
@@ -335,7 +321,6 @@
           <ul class="chips chips--sm"><li>scikit-learn</li><li>Optuna</li><li>LightGBM</li><li>XGBoost</li></ul>
           <div class="links">
             <a href="projects/house-price.html" class="cs-link">Read the case study →</a>
-            <a href="" target="_blank" rel="noopener">Kaggle ↗</a>
             <a href="https://github.com/Shn047/Kaggle-House-Prices" target="_blank" rel="noopener">GitHub ↗</a>
           </div>
         </article>
@@ -504,15 +489,9 @@
 
         <div class="certs-block reveal">
           <div class="certs-block__head">
-            <h3>Certifications <span class="h3-sub">· 9</span></h3>
-            <div class="cert-filter" role="group" aria-label="Filter certifications by issuer">
-              <button type="button" class="cert-chip is-active" data-filter="all" aria-pressed="true">All <span>9</span></button>
-              <button type="button" class="cert-chip" data-filter="nvidia" aria-pressed="false">NVIDIA <span>1</span></button>
-              <button type="button" class="cert-chip" data-filter="ibm" aria-pressed="false">IBM <span>4</span></button>
-              <button type="button" class="cert-chip" data-filter="kaggle" aria-pressed="false">Kaggle <span>4</span></button>
-            </div>
+            <h3>Certifications <span class="h3-sub">· 2</span></h3>
           </div>
-          <div class="cert-grid">
+          <div class="cert-grid cert-grid--primary">
             <article class="cert-card" data-issuer="nvidia">
               <span class="cert-card__mark cert-card__mark--nvidia" aria-hidden="true">NV</span>
               <div class="cert-card__body">
@@ -531,70 +510,75 @@
                 <div class="cert-card__acts"><button class="link-btn" type="button" data-image="assets/certs/ibm-ds-python-sql.jpg" data-caption="Data Science Fundamentals with Python and SQL · IBM · Coursera">View</button><a href="https://coursera.org/verify/specialization/6226I2LJ9671" target="_blank" rel="noopener">Verify ↗</a></div>
               </div>
             </article>
-            <article class="cert-card" data-issuer="ibm">
-              <span class="cert-card__mark cert-card__mark--ibm" aria-hidden="true">IBM</span>
-              <div class="cert-card__body">
-                <p class="cert-card__issuer">IBM · Coursera</p>
-                <h4 class="cert-card__name">Data Science Fundamentals</h4>
-                <p class="cert-card__meta">Specialization · Mar 2025</p>
-                <div class="cert-card__acts"><button class="link-btn" type="button" data-image="assets/certs/ibm-ds-fundamentals.jpg" data-caption="Data Science Fundamentals · IBM · Coursera">View</button><a href="https://www.credly.com/badges/7b8f3228-8f82-4ced-ba06-a5c60634860b" target="_blank" rel="noopener">Verify ↗</a></div>
-              </div>
-            </article>
-            <article class="cert-card" data-issuer="ibm">
-              <span class="cert-card__mark cert-card__mark--ibm" aria-hidden="true">IBM</span>
-              <div class="cert-card__body">
-                <p class="cert-card__issuer">IBM · Coursera</p>
-                <h4 class="cert-card__name">Statistics for Data Science with Python</h4>
-                <p class="cert-card__meta">Course · Mar 2025</p>
-                <div class="cert-card__acts"><button class="link-btn" type="button" data-image="assets/certs/ibm-statistics-python.jpg" data-caption="Statistics for Data Science with Python · IBM · Coursera">View</button><a href="https://www.credly.com/badges/2d29df52-be4d-42d8-872b-40b32a341be2" target="_blank" rel="noopener">Verify ↗</a></div>
-              </div>
-            </article>
-            <article class="cert-card" data-issuer="ibm">
-              <span class="cert-card__mark cert-card__mark--ibm" aria-hidden="true">IBM</span>
-              <div class="cert-card__body">
-                <p class="cert-card__issuer">IBM · Coursera</p>
-                <h4 class="cert-card__name">Python for Data Science and AI</h4>
-                <p class="cert-card__meta">Course · Jan 2025</p>
-                <div class="cert-card__acts"><button class="link-btn" type="button" data-image="assets/certs/ibm-python-ds-ai.jpg" data-caption="Python for Data Science and AI · IBM · Coursera">View</button><a href="https://www.credly.com/badges/7dc8ef81-7b54-4f89-bdd5-35b67a98a5c5" target="_blank" rel="noopener">Verify ↗</a></div>
-              </div>
-            </article>
-            <article class="cert-card" data-issuer="kaggle">
-              <span class="cert-card__mark cert-card__mark--kaggle" aria-hidden="true">K</span>
-              <div class="cert-card__body">
-                <p class="cert-card__issuer">Kaggle Learn</p>
-                <h4 class="cert-card__name">Computer Vision</h4>
-                <p class="cert-card__meta">Course · May 2025</p>
-                <div class="cert-card__acts"><button class="link-btn" type="button" data-image="assets/certs/kaggle-computer-vision.jpg" data-caption="Computer Vision · Kaggle Learn">View</button></div>
-              </div>
-            </article>
-            <article class="cert-card" data-issuer="kaggle">
-              <span class="cert-card__mark cert-card__mark--kaggle" aria-hidden="true">K</span>
-              <div class="cert-card__body">
-                <p class="cert-card__issuer">Kaggle Learn</p>
-                <h4 class="cert-card__name">Machine Learning Explainability</h4>
-                <p class="cert-card__meta">Course · Apr 2025</p>
-                <div class="cert-card__acts"><button class="link-btn" type="button" data-image="assets/certs/kaggle-ml-explainability.jpg" data-caption="Machine Learning Explainability · Kaggle Learn">View</button></div>
-              </div>
-            </article>
-            <article class="cert-card" data-issuer="kaggle">
-              <span class="cert-card__mark cert-card__mark--kaggle" aria-hidden="true">K</span>
-              <div class="cert-card__body">
-                <p class="cert-card__issuer">Kaggle Learn</p>
-                <h4 class="cert-card__name">Intermediate Machine Learning</h4>
-                <p class="cert-card__meta">Course · Mar 2025</p>
-                <div class="cert-card__acts"><button class="link-btn" type="button" data-image="assets/certs/kaggle-intermediate-ml.jpg" data-caption="Intermediate Machine Learning · Kaggle Learn">View</button></div>
-              </div>
-            </article>
-            <article class="cert-card" data-issuer="kaggle">
-              <span class="cert-card__mark cert-card__mark--kaggle" aria-hidden="true">K</span>
-              <div class="cert-card__body">
-                <p class="cert-card__issuer">Kaggle Learn</p>
-                <h4 class="cert-card__name">Intro to Machine Learning</h4>
-                <p class="cert-card__meta">Course · Jan 2025</p>
-                <div class="cert-card__acts"><button class="link-btn" type="button" data-image="assets/certs/kaggle-intro-ml.jpg" data-caption="Intro to Machine Learning · Kaggle Learn">View</button></div>
-              </div>
-            </article>
           </div>
+          <details class="certs-more">
+            <summary class="certs-more__summary">Additional course certificates (7)</summary>
+            <div class="cert-grid cert-grid--more">
+              <article class="cert-card" data-issuer="ibm">
+                <span class="cert-card__mark cert-card__mark--ibm" aria-hidden="true">IBM</span>
+                <div class="cert-card__body">
+                  <p class="cert-card__issuer">IBM · Coursera</p>
+                  <h4 class="cert-card__name">Data Science Fundamentals</h4>
+                  <p class="cert-card__meta">Specialization · Mar 2025</p>
+                  <div class="cert-card__acts"><button class="link-btn" type="button" data-image="assets/certs/ibm-ds-fundamentals.jpg" data-caption="Data Science Fundamentals · IBM · Coursera">View</button><a href="https://www.credly.com/badges/7b8f3228-8f82-4ced-ba06-a5c60634860b" target="_blank" rel="noopener">Verify ↗</a></div>
+                </div>
+              </article>
+              <article class="cert-card" data-issuer="ibm">
+                <span class="cert-card__mark cert-card__mark--ibm" aria-hidden="true">IBM</span>
+                <div class="cert-card__body">
+                  <p class="cert-card__issuer">IBM · Coursera</p>
+                  <h4 class="cert-card__name">Statistics for Data Science with Python</h4>
+                  <p class="cert-card__meta">Course · Mar 2025</p>
+                  <div class="cert-card__acts"><button class="link-btn" type="button" data-image="assets/certs/ibm-statistics-python.jpg" data-caption="Statistics for Data Science with Python · IBM · Coursera">View</button><a href="https://www.credly.com/badges/2d29df52-be4d-42d8-872b-40b32a341be2" target="_blank" rel="noopener">Verify ↗</a></div>
+                </div>
+              </article>
+              <article class="cert-card" data-issuer="ibm">
+                <span class="cert-card__mark cert-card__mark--ibm" aria-hidden="true">IBM</span>
+                <div class="cert-card__body">
+                  <p class="cert-card__issuer">IBM · Coursera</p>
+                  <h4 class="cert-card__name">Python for Data Science and AI</h4>
+                  <p class="cert-card__meta">Course · Jan 2025</p>
+                  <div class="cert-card__acts"><button class="link-btn" type="button" data-image="assets/certs/ibm-python-ds-ai.jpg" data-caption="Python for Data Science and AI · IBM · Coursera">View</button><a href="https://www.credly.com/badges/7dc8ef81-7b54-4f89-bdd5-35b67a98a5c5" target="_blank" rel="noopener">Verify ↗</a></div>
+                </div>
+              </article>
+              <article class="cert-card" data-issuer="kaggle">
+                <span class="cert-card__mark cert-card__mark--kaggle" aria-hidden="true">K</span>
+                <div class="cert-card__body">
+                  <p class="cert-card__issuer">Kaggle Learn</p>
+                  <h4 class="cert-card__name">Computer Vision</h4>
+                  <p class="cert-card__meta">Course · May 2025</p>
+                  <div class="cert-card__acts"><button class="link-btn" type="button" data-image="assets/certs/kaggle-computer-vision.jpg" data-caption="Computer Vision · Kaggle Learn">View</button></div>
+                </div>
+              </article>
+              <article class="cert-card" data-issuer="kaggle">
+                <span class="cert-card__mark cert-card__mark--kaggle" aria-hidden="true">K</span>
+                <div class="cert-card__body">
+                  <p class="cert-card__issuer">Kaggle Learn</p>
+                  <h4 class="cert-card__name">Machine Learning Explainability</h4>
+                  <p class="cert-card__meta">Course · Apr 2025</p>
+                  <div class="cert-card__acts"><button class="link-btn" type="button" data-image="assets/certs/kaggle-ml-explainability.jpg" data-caption="Machine Learning Explainability · Kaggle Learn">View</button></div>
+                </div>
+              </article>
+              <article class="cert-card" data-issuer="kaggle">
+                <span class="cert-card__mark cert-card__mark--kaggle" aria-hidden="true">K</span>
+                <div class="cert-card__body">
+                  <p class="cert-card__issuer">Kaggle Learn</p>
+                  <h4 class="cert-card__name">Intermediate Machine Learning</h4>
+                  <p class="cert-card__meta">Course · Mar 2025</p>
+                  <div class="cert-card__acts"><button class="link-btn" type="button" data-image="assets/certs/kaggle-intermediate-ml.jpg" data-caption="Intermediate Machine Learning · Kaggle Learn">View</button></div>
+                </div>
+              </article>
+              <article class="cert-card" data-issuer="kaggle">
+                <span class="cert-card__mark cert-card__mark--kaggle" aria-hidden="true">K</span>
+                <div class="cert-card__body">
+                  <p class="cert-card__issuer">Kaggle Learn</p>
+                  <h4 class="cert-card__name">Intro to Machine Learning</h4>
+                  <p class="cert-card__meta">Course · Jan 2025</p>
+                  <div class="cert-card__acts"><button class="link-btn" type="button" data-image="assets/certs/kaggle-intro-ml.jpg" data-caption="Intro to Machine Learning · Kaggle Learn">View</button></div>
+                </div>
+              </article>
+            </div>
+          </details>
         </div>
       </div>
     </section>
@@ -612,7 +596,6 @@
         <div class="socials">
           <a href="https://www.linkedin.com/in/swan-htet-naing047" target="_blank" rel="noopener">LinkedIn ↗</a>
           <a href="https://github.com/Shn047" target="_blank" rel="noopener">GitHub ↗</a>
-          <a href="" target="_blank" rel="noopener">Kaggle ↗</a>
         </div>
       </div>
     </section>
@@ -642,6 +625,6 @@
     </div>
   </dialog>
 
-  <script src="script.js?v=20261226a"></script>
+  <script src="script.js?v=20270101d"></script>
 </body>
 </html>

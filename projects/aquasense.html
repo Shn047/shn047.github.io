@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>AquaSense case study — Swan Htet Naing</title>
   <meta name="description" content="Case study: AquaSense, an IoT and computer vision design for fish-farm water quality and biomass. Innovative Business Idea Award, KMUTT ACTS 2025." />
+  <meta name="theme-color" content="#f5f5f7" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="AquaSense — smart IoT for sustainable aquaculture (design concept)" />
   <meta property="og:description" content="Award-winning system design: sensors, stereoscopic cameras and a mobile dashboard for fish farms, with projected savings of up to ฿330,000 a year." />
@@ -24,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261230a" />
+  <link rel="stylesheet" href="../styles.css?v=20270101d" />
   <script>
     try { var t = localStorage.getItem('theme'); document.documentElement.dataset.theme = t || 'light'; } catch (e) { document.documentElement.dataset.theme = 'light'; }
   </script>
@@ -143,13 +144,13 @@
 
       <div class="card cs-arch">
         <div class="pipeline" aria-label="Sensors and cameras to base station to cloud analytics to mobile dashboard">
-          <div class="node" tabindex="0"><span class="node__k">Collect</span><span class="node__v">Sensors + cameras</span><span class="node__s">pH · DO · ammonia · temp</span><span class="node__tip" role="tooltip">Submersible chemical sensors track pH, dissolved oxygen, ammonia and temperature; stereoscopic cameras capture depth images of the fish.</span></div>
+          <button type="button" class="node"><span class="node__k">Collect</span><span class="node__v">Sensors + cameras</span><span class="node__s">pH · DO · ammonia · temp</span><span class="node__tip" role="tooltip">Submersible chemical sensors track pH, dissolved oxygen, ammonia and temperature; stereoscopic cameras capture depth images of the fish.</span></button>
           <span class="arrow" aria-hidden="true"></span>
-          <div class="node" tabindex="0"><span class="node__k">Transmit</span><span class="node__v">Base station</span><span class="node__s">Solar-powered, off-grid</span><span class="node__tip" role="tooltip">Integrated solar panels let the unit run off-grid on remote farms.</span></div>
+          <button type="button" class="node"><span class="node__k">Transmit</span><span class="node__v">Base station</span><span class="node__s">Solar-powered, off-grid</span><span class="node__tip" role="tooltip">Integrated solar panels let the unit run off-grid on remote farms.</span></button>
           <span class="arrow" aria-hidden="true"></span>
-          <div class="node" tabindex="0"><span class="node__k">Analyse</span><span class="node__v">Cloud + deep learning</span><span class="node__s">Trends · biomass</span><span class="node__tip" role="tooltip">Aggregates readings, detects worsening trends, and uses computer vision to estimate fish size and biomass.</span></div>
+          <button type="button" class="node"><span class="node__k">Analyse</span><span class="node__v">Cloud + deep learning</span><span class="node__s">Trends · biomass</span><span class="node__tip" role="tooltip">Aggregates readings, detects worsening trends, and uses computer vision to estimate fish size and biomass.</span></button>
           <span class="arrow" aria-hidden="true"></span>
-          <div class="node node--accent" tabindex="0"><span class="node__k">Act</span><span class="node__v">Mobile dashboard</span><span class="node__s">Alerts · feed advice</span><span class="node__tip" role="tooltip">Shows water status, sends alerts before conditions turn critical, and supports feed optimisation.</span></div>
+          <button type="button" class="node node--accent"><span class="node__k">Act</span><span class="node__v">Mobile dashboard</span><span class="node__s">Alerts · feed advice</span><span class="node__tip" role="tooltip">Shows water status, sends alerts before conditions turn critical, and supports feed optimisation.</span></button>
         </div>
         <p class="pipeline__hint mono muted">↳ Hover or tap a step for details</p>
         <figure class="cs-figure">
@@ -314,6 +315,6 @@
     </div>
   </dialog>
 
-  <script src="../script.js?v=20261226a"></script>
+  <script src="../script.js?v=20270101d"></script>
 </body>
 </html>

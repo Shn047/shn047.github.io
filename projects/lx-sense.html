@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>LX-Sense case study — Swan Htet Naing</title>
   <meta name="description" content="Case study: LX-Sense, a privacy-first design that detects room occupancy on-device to automate campus lighting and cooling. Honorable Mention, KMUTT 2025." />
+  <meta name="theme-color" content="#f5f5f7" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="LX-Sense — privacy-first computer vision for energy saving (design concept)" />
   <meta property="og:description" content="Award-winning design: on-device occupancy detection that switches off lighting and cooling in empty rooms, without storing anyone's image." />
@@ -24,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20270101c" />
+  <link rel="stylesheet" href="../styles.css?v=20270101d" />
   <script>
     try { var t = localStorage.getItem('theme'); document.documentElement.dataset.theme = t || 'light'; } catch (e) { document.documentElement.dataset.theme = 'light'; }
   </script>
@@ -154,13 +155,13 @@
 
       <div class="card cs-arch">
         <div class="pipeline" aria-label="Camera feed to on-device LX-Sense module to occupancy signal to lighting and HVAC control">
-          <div class="node" tabindex="0"><span class="node__k">Input</span><span class="node__v">Existing CCTV</span><span class="node__s">No new hardware</span><span class="node__tip" role="tooltip">Reuses the cameras already installed on campus; the live feed goes only to the local module, never to the cloud.</span></div>
+          <button type="button" class="node"><span class="node__k">Input</span><span class="node__v">Existing CCTV</span><span class="node__s">No new hardware</span><span class="node__tip" role="tooltip">Reuses the cameras already installed on campus; the live feed goes only to the local module, never to the cloud.</span></button>
           <span class="arrow" aria-hidden="true"></span>
-          <div class="node" tabindex="0"><span class="node__k">Edge AI</span><span class="node__v">LX-Sense module</span><span class="node__s">e.g. Raspberry Pi</span><span class="node__tip" role="tooltip">A pre-trained computer vision model on a low-power local device detects and counts people in real time.</span></div>
+          <button type="button" class="node"><span class="node__k">Edge AI</span><span class="node__v">LX-Sense module</span><span class="node__s">e.g. Raspberry Pi</span><span class="node__tip" role="tooltip">A pre-trained computer vision model on a low-power local device detects and counts people in real time.</span></button>
           <span class="arrow" aria-hidden="true"></span>
-          <div class="node" tabindex="0"><span class="node__k">Signal</span><span class="node__v">People count</span><span class="node__s">Anonymous · no video</span><span class="node__tip" role="tooltip">Only an anonymous occupancy count leaves the module; no video is recorded or transmitted.</span></div>
+          <button type="button" class="node"><span class="node__k">Signal</span><span class="node__v">People count</span><span class="node__s">Anonymous · no video</span><span class="node__tip" role="tooltip">Only an anonymous occupancy count leaves the module; no video is recorded or transmitted.</span></button>
           <span class="arrow" aria-hidden="true"></span>
-          <div class="node node--accent" tabindex="0"><span class="node__k">Act</span><span class="node__v">Lighting &amp; HVAC</span><span class="node__s">Energy optimisation</span><span class="node__tip" role="tooltip">Decision logic dims lights or adjusts cooling when a room is empty.</span></div>
+          <button type="button" class="node node--accent"><span class="node__k">Act</span><span class="node__v">Lighting &amp; HVAC</span><span class="node__s">Energy optimisation</span><span class="node__tip" role="tooltip">Decision logic dims lights or adjusts cooling when a room is empty.</span></button>
         </div>
         <p class="pipeline__hint mono muted">↳ Hover or tap a step for details</p>
         <figure class="cs-figure">
@@ -300,6 +301,6 @@
     </div>
   </dialog>
 
-  <script src="../script.js?v=20261226a"></script>
+  <script src="../script.js?v=20270101d"></script>
 </body>
 </html>

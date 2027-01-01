@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>HanziFlow Learning App case study — Swan Htet Naing</title>
   <meta name="description" content="Case study: HanziFlow, a Flutter app for HSK 1 Chinese with AI feedback on pronunciation and handwriting. KMUTT capstone, tested with five beginners, with a demo video." />
+  <meta name="theme-color" content="#f5f5f7" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="HanziFlow Learning App — capstone case study" />
   <meta property="og:description" content="A Flutter + FastAPI + Supabase app that gives HSK 1 learners honest AI feedback on pronunciation and handwriting." />
@@ -23,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261230a" />
+  <link rel="stylesheet" href="../styles.css?v=20270101d" />
   <script>
     try { var t = localStorage.getItem('theme'); document.documentElement.dataset.theme = t || 'light'; } catch (e) { document.documentElement.dataset.theme = 'light'; }
   </script>
@@ -74,7 +75,7 @@
       <div class="cs-actions">
         <a class="btn btn--small" href="#demo">▶ Watch the 1:29 demo</a>
       </div>
-      <p class="private-note">The hosted version is offline to save costs. The recorded demo is below; a code walkthrough is available on request.</p>
+      <p class="private-note">The repository is private and the hosted version is offline to save costs. The recorded demo is below; a code walkthrough is available on request.</p>
     </section>
 
     <!-- ───────── Promo video ───────── -->
@@ -196,13 +197,13 @@
       </div>
       <div class="card cs-arch">
         <div class="pipeline" aria-label="Flutter app to FastAPI on AWS EC2 to three AI services, with Supabase for data">
-          <div class="node" tabindex="0"><span class="node__k">Client</span><span class="node__v">Flutter app</span><span class="node__s">Android APK + web</span><span class="node__tip" role="tooltip">Provider state management and a repository pattern; talks to Supabase directly and to the API over HTTPS.</span></div>
+          <button type="button" class="node"><span class="node__k">Client</span><span class="node__v">Flutter app</span><span class="node__s">Android APK + web</span><span class="node__tip" role="tooltip">Provider state management and a repository pattern; talks to Supabase directly and to the API over HTTPS.</span></button>
           <span class="arrow" aria-hidden="true"></span>
-          <div class="node" tabindex="0"><span class="node__k">Data</span><span class="node__v">Supabase</span><span class="node__s">Auth · Postgres · storage</span><span class="node__tip" role="tooltip">Google sign-in, row-level security, 36 versioned migrations, and storage for audio and illustrations.</span></div>
+          <button type="button" class="node"><span class="node__k">Data</span><span class="node__v">Supabase</span><span class="node__s">Auth · Postgres · storage</span><span class="node__tip" role="tooltip">Google sign-in, row-level security, 36 versioned migrations, and storage for audio and illustrations.</span></button>
           <span class="arrow" aria-hidden="true"></span>
-          <div class="node" tabindex="0"><span class="node__k">API · AWS EC2</span><span class="node__v">FastAPI</span><span class="node__s">REST · behind Nginx</span><span class="node__tip" role="tooltip">One FastAPI app exposes /generate-context, /pronunciation/score and /writing/verify.</span></div>
+          <button type="button" class="node"><span class="node__k">API · AWS EC2</span><span class="node__v">FastAPI</span><span class="node__s">REST · behind Nginx</span><span class="node__tip" role="tooltip">One FastAPI app exposes /generate-context, /pronunciation/score and /writing/verify.</span></button>
           <span class="arrow" aria-hidden="true"></span>
-          <div class="node node--accent" tabindex="0"><span class="node__k">AI services</span><span class="node__v">3 models</span><span class="node__s">Speech · writing · LLM</span><span class="node__tip" role="tooltip">Wav2Vec2 (XLSR-53) pronunciation scoring and a ResNet CNN run on the server; DeepSeek is called through OpenRouter.</span></div>
+          <button type="button" class="node node--accent"><span class="node__k">AI services</span><span class="node__v">3 models</span><span class="node__s">Speech · writing · LLM</span><span class="node__tip" role="tooltip">Wav2Vec2 (XLSR-53) pronunciation scoring and a ResNet CNN run on the server; DeepSeek is called through OpenRouter.</span></button>
         </div>
         <p class="pipeline__hint mono muted">↳ Hover or tap a step for details</p>
         <figure class="cs-figure">
@@ -422,6 +423,6 @@
     </div>
   </dialog>
 
-  <script src="../script.js?v=20261226a"></script>
+  <script src="../script.js?v=20270101d"></script>
 </body>
 </html>
