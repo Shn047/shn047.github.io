@@ -949,7 +949,7 @@ a[href=""] { display: none !important; }
 .cs-room__panel--off { background: var(--bg); }
 .cs-room__light { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); width: 46px; height: 46px; border-radius: 50%; }
 .cs-room__panel--on .cs-room__light { background: #facc15; }
-.cs-room__panel--off .cs-room__light { background: transparent; border: 2px dashed var(--border); }
+.cs-room__panel--off .cs-room__light { background: transparent; border: 2px dashed rgba(0, 0, 0, 0.25); }
 .cs-room__people { display: flex; justify-content: center; gap: 14px; margin: auto 0 18px; min-height: 52px; }
 .cs-room__people i { width: 26px; height: 46px; border-radius: 13px 13px 6px 6px; background: var(--muted); opacity: .55; position: relative; }
 .cs-room__people i::before { content: ""; position: absolute; top: -20px; left: 50%; transform: translateX(-50%); width: 18px; height: 18px; border-radius: 50%; background: inherit; }
@@ -957,6 +957,14 @@ a[href=""] { display: none !important; }
 .cs-room__v { font-size: 20px; font-weight: 600; margin-top: 2px; }
 .cs-room__panel--on .cs-room__v b { color: #b45309; }
 .cs-room__panel--off .cs-room__v b { color: var(--metric); }
+:root[data-theme="dark"] .cs-room__panel--on { background: #261f0a; border-color: rgba(250, 204, 21, 0.35); }
+:root[data-theme="dark"] .cs-room__panel--on .cs-room__v b { color: #fbbf24; }
+:root[data-theme="dark"] .cs-room__panel--off .cs-room__light { border-color: rgba(255, 255, 255, 0.25); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .cs-room__panel--on { background: #261f0a; border-color: rgba(250, 204, 21, 0.35); }
+  :root:not([data-theme="light"]) .cs-room__panel--on .cs-room__v b { color: #fbbf24; }
+  :root:not([data-theme="light"]) .cs-room__panel--off .cs-room__light { border-color: rgba(255, 255, 255, 0.25); }
+}
 .cs-room__arrow { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 16px; border-radius: 14px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); box-shadow: var(--shadow); }
 .cs-room__arrow span { font-weight: 700; }
 .cs-room__arrow small { font-size: 13px; color: var(--accent); }
