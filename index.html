@@ -221,27 +221,6 @@
           </div>
         </article>
 
-        <article class="card project project--wide reveal" id="contextmd">
-          <a class="project__media project__media--shot" href="projects/contextmd.html" tabindex="-1">
-            <img src="assets/contextmd/card.jpg?v=1" width="1400" height="1620" alt="ContextMD review screen: a scanned-page warning, approved header cleanup, a left-out section and the Markdown output at 112 tokens" loading="lazy" />
-          </a>
-          <div class="project__top">
-            <span class="tag">Data engineering · AI tooling</span>
-          </div>
-          <h3>ContextMD</h3>
-          <p class="project__lead">A local tool that converts PDF and Word files into Markdown for LLMs and shows what the conversion may have lost. Documents never leave the computer.</p>
-          <dl class="par">
-            <div><dt>Problem</dt><dd>Converters return what they could read and say nothing about the rest: scanned pages come back empty and two-column text gets interleaved, without a warning.</dd></div>
-            <div><dt>Approach</dt><dd><strong>FastAPI</strong> with pdfplumber and python-docx: one block model with source locations, warnings for what may be missing, reversible cleanup and section choices, token counts, and a <strong>React</strong> review screen beside the original page.</dd></div>
-            <div><dt>Result</dt><dd>Benchmarked against pypdf and MarkItDown: <span class="metric">12 of 12 expected warnings</span>, 0 false alarms; a two-column bug found and fixed from 0/24 to <span class="metric">24/24 sentences</span>. 104 backend and 18 browser tests in CI.</dd></div>
-          </dl>
-          <ul class="chips chips--sm"><li>Python</li><li>FastAPI</li><li>pdfplumber</li><li>tiktoken</li><li>React</li><li>TypeScript</li><li>pytest</li><li>Playwright</li><li>GitHub Actions</li></ul>
-          <div class="links">
-            <a href="projects/contextmd.html" class="cs-link">Read the case study →</a>
-            <a href="https://github.com/Shn047/contextmd" target="_blank" rel="noopener">GitHub ↗</a>
-          </div>
-        </article>
-
         <article class="card project project--app reveal" id="hanziflow-app">
           <div class="project__top">
             <span class="tag">Mobile app · AI · Full stack</span>
@@ -262,6 +241,27 @@
             <button class="link-btn" type="button" data-video="assets/hanziflow-app-promo.mp4?v=1" data-captions="assets/hanziflow-app-promo.en.vtt?v=1" data-caption="Narrated 1:29 promo of the HanziFlow app: learning path, pronunciation scoring, handwriting checks, context generation, quizzes and progress. The voice-over is AI-generated.">▶ Watch the 1:29 demo</button>
           </div>
           <p class="private-note">The repository is private and the hosted version is offline to save costs. Watch the 1:29 demo above; a code walkthrough is available on request.</p>
+        </article>
+
+        <article class="card project project--wide reveal" id="contextmd">
+          <a class="project__media project__media--shot" href="projects/contextmd.html" tabindex="-1">
+            <img src="assets/contextmd/card.jpg?v=1" width="1400" height="1620" alt="ContextMD review screen: a scanned-page warning, approved header cleanup, a left-out section and the Markdown output at 112 tokens" loading="lazy" />
+          </a>
+          <div class="project__top">
+            <span class="tag">Data engineering · AI tooling</span>
+          </div>
+          <h3>ContextMD</h3>
+          <p class="project__lead">A local tool that converts PDF and Word files into Markdown for LLMs and shows what the conversion may have lost. Documents never leave the computer.</p>
+          <dl class="par">
+            <div><dt>Problem</dt><dd>Converters return what they could read and say nothing about the rest: scanned pages come back empty and two-column text gets interleaved, without a warning.</dd></div>
+            <div><dt>Approach</dt><dd><strong>FastAPI</strong> with pdfplumber and python-docx: one block model with source locations, warnings for what may be missing, reversible cleanup and section choices, token counts, and a <strong>React</strong> review screen beside the original page.</dd></div>
+            <div><dt>Result</dt><dd>Benchmarked against pypdf and MarkItDown: <span class="metric">12 of 12 expected warnings</span>, 0 false alarms; a two-column bug found and fixed from 0/24 to <span class="metric">24/24 sentences</span>. 104 backend and 18 browser tests in CI.</dd></div>
+          </dl>
+          <ul class="chips chips--sm"><li>Python</li><li>FastAPI</li><li>pdfplumber</li><li>tiktoken</li><li>React</li><li>TypeScript</li><li>pytest</li><li>Playwright</li><li>GitHub Actions</li></ul>
+          <div class="links">
+            <a href="projects/contextmd.html" class="cs-link">Read the case study →</a>
+            <a href="https://github.com/Shn047/contextmd" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
         </article>
 
         <article class="card project project--wide reveal" id="hanziflow">
